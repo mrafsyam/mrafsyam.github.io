@@ -1,3 +1,11 @@
+---
+layout: post
+title: "Some free Udemy courses"
+date: 2017-11-05 00:00:00 UTC
+comments: true
+categories:
+---
+
 * [Python for Beginners](https://www.udemy.com/ardit-sulce-python-for-beginners/)
 
 * [The Four Pillars of OOP in Python 3](https://www.udemy.com/python-oops-beginners/)
@@ -31,4 +39,3 @@
 * [JavaScript Game Development](https://www.udemy.com/javascript-game-development-create-your-own-breakout-game/)
 
 * [Hadoop Starter Kit](https://www.udemy.com/hadoopstarterkit/)
-
