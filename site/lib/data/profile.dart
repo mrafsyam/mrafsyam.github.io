@@ -85,64 +85,26 @@ const profile = Profile(
       summary: '',
     ),
   ],
-  projects: [
-    Project(
-      name: 'AI Basketball Highlight Editor',
-      description:
-          'Command-line tool that finds made shots in basketball game footage '
-          'with YOLOv4 object detection and cuts them into a highlight reel.',
-      tags: ['Python', 'PyTorch', 'YOLOv4', 'TensorRT'],
-      url: 'https://github.com/mrafsyam/basketball-video-highlight',
-    ),
-    Project(
-      name: 'streamlit-loader',
-      description:
-          'A gallery of 20 animated loaders for Streamlit: 10 pure CSS/SVG and '
-          '10 Lottie, with accessible, screen-reader friendly loading states.',
-      tags: ['Python', 'Streamlit', 'CSS', 'Lottie'],
-      url: 'https://github.com/mrafsyam/streamlit-loader',
-    ),
-    Project(
-      name: 'Log4Shell Presentation',
-      description:
-          'Hands-on demo of the Log4Shell (CVE-2021-44228) remote code '
-          'execution chain via JNDI LDAP lookup, built for a talk.',
-      tags: ['Java', 'Security', 'Log4j'],
-      url: 'https://github.com/mrafsyam/log4shell-presentation',
-    ),
-    Project(
-      name: 'Azure Notification Hub × Flutter',
-      description:
-          'Proof of concept Flutter app receiving in-app push notifications '
-          'from Azure Notification Hub.',
-      tags: ['Flutter', 'Azure', 'Android'],
-      url: 'https://github.com/mrafsyam/azure-notification-hub-flutter-example',
-    ),
-    Project(
-      name: 'JWT Viewer',
-      description: 'A small tool to decode and inspect JSON Web Tokens.',
-      tags: ['Web', 'Auth'],
-      url: 'https://github.com/mrafsyam/jwt-viewer',
-    ),
-    Project(
-      name: '[Your published Flutter apps]',
-      // TODO(raf): you have 3 apps on Google Play and the App Store. Add them
-      // here with their store links.
-      description:
-          '[Three Flutter apps published on Google Play and the App Store.]',
-      tags: ['Flutter', 'iOS', 'Android'],
-      url: 'https://github.com/mrafsyam',
-    ),
+  // Big numbers shown under the hero. Keep them true and checkable.
+  stats: [
+    Stat('5', 'years', 'building payment gateways and e-recharge systems'),
+    Stat('10,000s', 'per day', 'transactions through systems I worked on'),
+    Stat('160+', 'posts', 'on the blog since 2017'),
+    Stat('3', 'apps', 'shipped with Flutter to Google Play and the App Store'),
   ],
   blogUrl: 'https://mrafsyam.github.io/blog/',
   blogBlurb:
-      '160+ posts since 2017 on Linux, Java, Git, databases and getting into '
-      'software development.',
+      'Writing since 2017 about Linux, Java, Git, databases and how to get '
+      'into software development.',
   links: [
     Link('GitHub', 'https://github.com/mrafsyam', LinkKind.github),
     Link('X / Twitter', 'https://twitter.com/mrafsyam', LinkKind.twitter),
     Link('Telegram', 'https://t.me/everybodycheeze', LinkKind.telegram),
-    Link('Instagram', 'https://www.instagram.com/zeroquitgenes', LinkKind.instagram),
+    Link(
+      'Instagram',
+      'https://www.instagram.com/zeroquitgenes',
+      LinkKind.instagram,
+    ),
     Link('Blog', 'https://mrafsyam.github.io/blog/', LinkKind.blog),
     // TODO(raf): add LinkedIn and/or email if you want them public, e.g.
     // Link('LinkedIn', 'https://www.linkedin.com/in/[you]', LinkKind.linkedin),

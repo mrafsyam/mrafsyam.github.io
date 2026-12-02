@@ -11,7 +11,7 @@ class Profile {
     required this.skillGroups,
     required this.experience,
     required this.education,
-    required this.projects,
+    required this.stats,
     required this.blogUrl,
     required this.blogBlurb,
     required this.links,
@@ -28,7 +28,7 @@ class Profile {
   final List<SkillGroup> skillGroups;
   final List<Job> experience;
   final List<Job> education;
-  final List<Project> projects;
+  final List<Stat> stats;
   final String blogUrl;
   final String blogBlurb;
   final List<Link> links;
@@ -53,17 +53,11 @@ class Job {
   final String summary;
 }
 
-class Project {
-  const Project({
-    required this.name,
-    required this.description,
-    required this.tags,
-    required this.url,
-  });
-  final String name;
-  final String description;
-  final List<String> tags;
-  final String url;
+class Stat {
+  const Stat(this.value, this.unit, this.label);
+  final String value;
+  final String unit;
+  final String label;
 }
 
 enum LinkKind { github, twitter, telegram, instagram, blog, linkedin, email }
