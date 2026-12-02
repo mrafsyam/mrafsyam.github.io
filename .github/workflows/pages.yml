@@ -9,6 +9,9 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  # Rebuild every 6 hours so the Instagram grid picks up new posts.
+  schedule:
+    - cron: '17 */6 * * *'
 
 permissions:
   contents: read
@@ -28,6 +31,13 @@ jobs:
         with:
           source: ./
           destination: ./_blog
+
+      - name: Fetch latest Instagram posts
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: '17841401529524614'
+          INSTAGRAM_COUNT: '6'
+        run: python3 .github/scripts/fetch_instagram.py
 
       - uses: subosito/flutter-action@v2
         with:

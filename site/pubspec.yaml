@@ -90,6 +90,10 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
+  # Filled at build time by .github/scripts/fetch_instagram.py.
+  assets:
+    - assets/instagram/
+
   # Bundled so the site doesn't depend on runtime font fetching.
   # Licenses: assets/fonts/OFL-*.txt (SIL Open Font License).
   fonts:
