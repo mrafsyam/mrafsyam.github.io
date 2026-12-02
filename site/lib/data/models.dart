@@ -46,8 +46,10 @@ class Job {
     required this.title,
     required this.period,
     required this.summary,
+    this.location = '',
   });
   final String company;
+  final String location;
   final String title;
   final String period;
   final String summary;
