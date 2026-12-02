@@ -2,10 +2,12 @@
 // locked orange kept as primary, gold accent added · contrast matrix clean for all
 // shipped pairings (see site/DESIGN.md) · type=Gloock + Inter + DM Mono ·
 // structure=long-scroll narrative: editorial hero > skills marquee > stat band >
-// about > work ledger > writing > contact.
+// about > work ledger > writing > instagram wall > contact.
 
+import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -154,6 +156,7 @@ class _HomePageState extends State<HomePage> {
                     key: _keys['Writing'],
                     child: _Writing(wide: wide),
                   ),
+                  _Instagram(wide: wide),
                   KeyedSubtree(
                     key: _keys['Contact'],
                     child: _Contact(wide: wide),
@@ -1359,6 +1362,428 @@ class _WritingState extends State<_Writing> {
   }
 }
 
+// ----------------------------------------------------------------- instagram
+// Latest posts, downloaded at build time by .github/scripts/fetch_instagram.py
+// into assets/instagram/. Shown as a pinned-polaroid wall; hidden when empty.
+
+class _Post {
+  const _Post(this.file, this.permalink, this.caption, this.video);
+  final String file;
+  final String permalink;
+  final String caption;
+  final bool video;
+}
+
+Future<List<_Post>> _loadPosts() async {
+  try {
+    final raw = await rootBundle.loadString('assets/instagram/feed.json');
+    return [
+      for (final m in (jsonDecode(raw) as List).cast<Map<String, dynamic>>())
+        _Post(
+          m['file'] as String,
+          (m['permalink'] ?? '') as String,
+          (m['caption'] ?? '') as String,
+          (m['video'] ?? false) as bool,
+        ),
+    ];
+  } catch (_) {
+    return const [];
+  }
+}
+
+class _Instagram extends StatefulWidget {
+  const _Instagram({required this.wide});
+  final bool wide;
+  @override
+  State<_Instagram> createState() => _InstagramState();
+}
+
+class _InstagramState extends State<_Instagram> {
+  late final Future<List<_Post>> _posts = _loadPosts();
+
+  Link? get _ig {
+    for (final l in profile.links) {
+      if (l.kind == LinkKind.instagram) return l;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<_Post>>(
+      future: _posts,
+      builder: (context, snap) {
+        final posts = snap.data ?? const <_Post>[];
+        if (posts.isEmpty) return const SizedBox.shrink();
+        return _wall(context, posts);
+      },
+    );
+  }
+
+  Widget _wall(BuildContext context, List<_Post> posts) {
+    final wide = widget.wide;
+    final w = MediaQuery.sizeOf(context).width;
+    final ig = _ig;
+    final handle = ig == null
+        ? ''
+        : '@${Uri.parse(ig.url).pathSegments.where((s) => s.isNotEmpty).last}';
+    final cols = wide ? 3 : 2;
+    final headline = (w * 0.105).clamp(52.0, 150.0);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        // Giant ghost handle behind the wall.
+        if (handle.isNotEmpty)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: wide ? 300 : 220,
+            child: IgnorePointer(
+              child: FittedBox(
+                fit: BoxFit.fitWidth,
+                child: Text(
+                  handle,
+                  maxLines: 1,
+                  style: serif(200, color: Tk.surface, height: 1),
+                ),
+              ),
+            ),
+          ),
+        _Frame(
+          vertical: wide ? 128 : 72,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Reveal(child: _Index('04', 'Instagram')),
+              const SizedBox(height: 28),
+              Reveal(
+                delay: 80,
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: 'Off the ', style: serif(headline)),
+                      TextSpan(
+                        text: 'keyboard.',
+                        style: serif(headline, color: Tk.orange),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Reveal(
+                delay: 140,
+                child: Text(
+                  'Courts, campsites and everything in between. '
+                  'Fresh from the feed.',
+                  style: sans(wide ? 20 : 17, color: Tk.muted),
+                ),
+              ),
+              SizedBox(height: wide ? 72 : 48),
+              LayoutBuilder(
+                builder: (context, c) {
+                  final gap = wide ? 36.0 : 18.0;
+                  final cardW = (c.maxWidth - gap * (cols - 1)) / cols;
+                  final rows = <Widget>[];
+                  for (var r = 0; r * cols < posts.length; r++) {
+                    final cells = <Widget>[];
+                    for (var k = 0; k < cols; k++) {
+                      final i = r * cols + k;
+                      if (k > 0) cells.add(SizedBox(width: gap));
+                      cells.add(
+                        SizedBox(
+                          width: cardW,
+                          child: i < posts.length
+                              ? Padding(
+                                  // Stagger columns so it reads as a wall,
+                                  // not a grid.
+                                  padding: EdgeInsets.only(
+                                    top: k.isOdd ? (wide ? 56 : 28) : 0,
+                                  ),
+                                  child: Reveal(
+                                    delay: 70 * i,
+                                    dy: 60,
+                                    child: _Polaroid(
+                                      post: posts[i],
+                                      index: i,
+                                      total: posts.length,
+                                      wide: wide,
+                                    ),
+                                  ),
+                                )
+                              : null,
+                        ),
+                      );
+                    }
+                    rows.add(
+                      Padding(
+                        padding: EdgeInsets.only(bottom: gap),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: cells,
+                        ),
+                      ),
+                    );
+                  }
+                  return Column(children: rows);
+                },
+              ),
+              if (ig != null) ...[
+                SizedBox(height: wide ? 40 : 24),
+                Reveal(child: _FollowButton(url: ig.url, handle: handle)),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Polaroid extends StatefulWidget {
+  const _Polaroid({
+    required this.post,
+    required this.index,
+    required this.total,
+    required this.wide,
+  });
+  final _Post post;
+  final int index;
+  final int total;
+  final bool wide;
+  @override
+  State<_Polaroid> createState() => _PolaroidState();
+}
+
+class _PolaroidState extends State<_Polaroid> {
+  bool _hover = false;
+
+  // Hand-pinned tilt per card (degrees), repeats after six.
+  static const _tilts = [-4.0, 3.0, -2.0, 2.5, -3.0, 4.0];
+  static const _tapes = [Tk.gold, Tk.orange, Tk.gold, Tk.orange, Tk.gold, Tk.orange];
+
+  @override
+  Widget build(BuildContext context) {
+    final i = widget.index;
+    final wide = widget.wide;
+    final calm = _reduceMotion(context);
+    final tilt = (_hover ? 0.0 : _tilts[i % 6] * (wide ? 1 : 0.6)) * math.pi / 180;
+    final pad = wide ? 14.0 : 8.0;
+    final post = widget.post;
+    final label = post.caption.isEmpty
+        ? 'Instagram post ${i + 1}'
+        : 'Instagram post: ${post.caption}';
+
+    final card = Container(
+      padding: EdgeInsets.fromLTRB(pad, pad, pad, 0),
+      decoration: BoxDecoration(
+        color: Tk.cream,
+        borderRadius: BorderRadius.circular(6),
+        boxShadow: [
+          BoxShadow(
+            color: _hover
+                ? Tk.orange.withValues(alpha: 0.55)
+                : Colors.black.withValues(alpha: 0.6),
+            blurRadius: _hover ? 60 : 28,
+            spreadRadius: _hover ? 4 : 0,
+            offset: Offset(0, _hover ? 24 : 14),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AspectRatio(
+            aspectRatio: 1,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    post.file,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Container(color: Tk.surface),
+                  ),
+                  // Orange wash on hover.
+                  AnimatedOpacity(
+                    duration: const Duration(milliseconds: 250),
+                    opacity: _hover ? 1 : 0,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Tk.orange.withValues(alpha: 0.85),
+                          ],
+                        ),
+                      ),
+                      child: Align(
+                        alignment: Alignment.bottomLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'VIEW POST',
+                                style: mono(12, color: Tk.ink),
+                              ),
+                              const SizedBox(width: 6),
+                              const Icon(
+                                Icons.arrow_outward_rounded,
+                                size: 16,
+                                color: Tk.ink,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (post.video)
+                    Positioned(
+                      top: 10,
+                      right: 10,
+                      child: Container(
+                        width: 34,
+                        height: 34,
+                        decoration: const BoxDecoration(
+                          color: Tk.orange,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.play_arrow_rounded,
+                          size: 22,
+                          color: Tk.ink,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
+            height: wide ? 56 : 40,
+            child: Row(
+              children: [
+                Text(
+                  (i + 1).toString().padLeft(2, '0'),
+                  style: serif(wide ? 30 : 20, color: Tk.orange, height: 1),
+                ),
+                const Spacer(),
+                Text(
+                  '/ ${widget.total.toString().padLeft(2, '0')}',
+                  style: mono(wide ? 12 : 10, color: Tk.ink),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    // Strip of tape pinning the card to the wall.
+    final tape = Positioned(
+      top: wide ? -14 : -9,
+      left: 0,
+      right: 0,
+      child: Center(
+        child: Transform.rotate(
+          angle: (i.isEven ? -6 : 5) * math.pi / 180,
+          child: Container(
+            width: wide ? 92 : 56,
+            height: wide ? 28 : 18,
+            color: _tapes[i % 6].withValues(alpha: 0.88),
+          ),
+        ),
+      ),
+    );
+
+    return Semantics(
+      link: true,
+      label: label,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: GestureDetector(
+          onTap: post.permalink.isEmpty ? null : () => _open(post.permalink),
+          child: AnimatedScale(
+            duration: Duration(milliseconds: calm ? 0 : 300),
+            curve: Curves.easeOutBack,
+            scale: _hover ? 1.06 : 1,
+            child: TweenAnimationBuilder<double>(
+              duration: Duration(milliseconds: calm ? 0 : 300),
+              curve: Curves.easeOutBack,
+              tween: Tween(end: tilt),
+              builder: (_, a, child) =>
+                  Transform.rotate(angle: a, child: child),
+              child: Stack(clipBehavior: Clip.none, children: [card, tape]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FollowButton extends StatefulWidget {
+  const _FollowButton({required this.url, required this.handle});
+  final String url;
+  final String handle;
+  @override
+  State<_FollowButton> createState() => _FollowButtonState();
+}
+
+class _FollowButtonState extends State<_FollowButton> {
+  bool _hover = false;
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      link: true,
+      label: 'Follow ${widget.handle} on Instagram',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: GestureDetector(
+          onTap: () => _open(widget.url),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
+            decoration: BoxDecoration(
+              color: _hover ? Tk.gold : Tk.orange,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Follow ${widget.handle}',
+                  style: sans(17, weight: 650, color: Tk.ink, height: 1.2),
+                ),
+                const SizedBox(width: 10),
+                AnimatedRotation(
+                  duration: const Duration(milliseconds: 220),
+                  turns: _hover ? 0.125 : 0,
+                  child: const Icon(
+                    Icons.arrow_outward_rounded,
+                    size: 20,
+                    color: Tk.ink,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 // ------------------------------------------------------------------- contact
 
 class _Contact extends StatelessWidget {
@@ -1372,7 +1797,7 @@ class _Contact extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Reveal(child: _Index('04', 'Contact')),
+          const Reveal(child: _Index('05', 'Contact')),
           const SizedBox(height: 28),
           Reveal(
             delay: 80,

@@ -1,3 +1,6 @@
 _site
 .sass-cache
 .jekyll-metadata
+
+# Instagram images are downloaded at build time.
+site/assets/instagram/*.jpg
