@@ -13,7 +13,7 @@ const profile = Profile(
   // TODO(raf): full name, if you want it shown.
   fullName: 'Raf',
   role: 'Software Engineer',
-  location: 'Cyberjaya, Malaysia',
+  location: 'Gelang Patah, Johor · Singapore',
   motto: "Everyone's a genius until they execute.",
   heroIntro:
       'I build payment systems, backend services and mobile apps, and I '
@@ -49,48 +49,81 @@ const profile = Profile(
   ],
   experience: [
     Job(
-      company: '[Current company]',
-      title: '[Current role]',
-      // TODO(raf): your current role. Left blank because it isn't public.
-      period: '[20XX] – Present',
-      summary: '[What you work on now.]',
+      company: 'CPF Board (CPFB)',
+      location: 'Singapore',
+      title: 'Senior Consultant',
+      period: '2023 – Present',
+      summary:
+          'Many hats. One is delivering CareShield Life policy execution at '
+          'CPF Board, improving millions of lives. With the other, I tinker '
+          'with and build AI-assisted engineering tools that analyse change '
+          'impact, modernize legacy code, prepare test data and automate '
+          'testing, plus RAG-based knowledge and code search measured with '
+          'proper LLM evaluation.',
     ),
     Job(
       company: 'AIA, Cyberjaya Tech Centre',
       title: 'Senior Java Developer',
-      period: 'Oct 2021 – [end]',
-      summary: 'Enterprise Java services for insurance platforms.',
+      period: 'Oct 2021 – 2023',
+      summary:
+          'Enterprise Java services for SG insurance platforms. We made the '
+          'app 60% faster and won an award!',
     ),
     Job(
       company: 'Kendra Solutions',
+      location: 'Kuala Lumpur',
       title: 'Software Engineer',
-      period: '[start] – 2021 (about 5 years)',
+      period: '2016 – 2021',
       summary:
           'Payment gateway, payment integration and e-recharge systems '
-          'handling tens of thousands of daily transactions. Java, Python, '
-          'Bash and MySQL, with SOAP and RESTful APIs.',
+          'handling tens of thousands of daily transactions.',
     ),
     Job(
       company: 'Accenture',
+      location: 'Manila, Kuala Lumpur, Kelana Jaya',
       title: 'Junior Software Engineer',
-      period: '[start] – [end]',
-      summary: 'Joined three months before graduating.',
+      period: '2015 – 2016',
+      summary:
+          'Joined 3 months before graduating and missed my graduation (I was '
+          'in Manila). Went wherever the projects needed me.',
+    ),
+    Job(
+      company: 'T-Systems',
+      location: 'Cyberjaya',
+      // TODO(raf): your actual title at T-Systems.
+      title: 'Part-time IT Engineer',
+      period: '2012 – 2015',
+      summary:
+          'Learned early that if I had to do something twice, I should script '
+          'it. VMs for oil and gas clients across Southeast Asia, automation '
+          'for SAP-based workflows.',
     ),
   ],
+  // Shown after the jobs.
   education: [
     Job(
       company: 'Multimedia University (MMU), Cyberjaya',
-      title: 'Degree in Electronics Engineering',
-      period: '[year]',
-      summary: '',
+      title: 'Electronics Engineering, majoring in Telecommunications',
+      period: '2015',
+      summary: 'Poor but driven.',
     ),
   ],
   // Big numbers shown under the hero. Keep them true and checkable.
   stats: [
-    Stat('5', 'years', 'building payment gateways and e-recharge systems'),
-    Stat('10,000s', 'per day', 'transactions through systems I worked on'),
+    Stat(
+      '15',
+      'years',
+      'since my first IT job at T-Systems, Cyberjaya in 2012, while still '
+          'studying, spinning up VMs for oil and gas clients across Southeast '
+          'Asia and scripting SAP workflows',
+    ),
+    Stat(
+      '10,000s',
+      'per day',
+      'transactions through payment systems I worked on',
+    ),
     Stat('160+', 'posts', 'on the blog since 2017'),
-    Stat('3', 'apps', 'shipped with Flutter to Google Play and the App Store'),
+    Stat('5', 'apps', 'shipped with Flutter to Google Play and the App Store'),
   ],
   blogUrl: 'https://mrafsyam.github.io/blog/',
   blogBlurb:

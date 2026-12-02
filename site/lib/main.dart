@@ -1188,7 +1188,21 @@ class _WorkRowState extends State<_WorkRow> {
           child: Text(j.title),
         ),
         const SizedBox(height: 8),
-        Text(j.company, style: sans(16, weight: 550, color: Tk.gold)),
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: j.company,
+                style: sans(16, weight: 550, color: Tk.gold),
+              ),
+              if (j.location.isNotEmpty)
+                TextSpan(
+                  text: '  ·  ${j.location}',
+                  style: sans(15, color: Tk.muted),
+                ),
+            ],
+          ),
+        ),
       ],
     );
     final period = Text(j.period.toUpperCase(), style: mono(12));
@@ -1499,7 +1513,7 @@ class _Footer extends StatelessWidget {
                   style: mono(13, color: Tk.ink),
                 ),
                 Text(
-                  'BUILT WITH FLUTTER IN CYBERJAYA',
+                  'BUILT WITH FLUTTER IN JOHOR & SINGAPORE',
                   style: mono(13, color: Tk.ink),
                 ),
               ],
