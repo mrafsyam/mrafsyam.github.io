@@ -1,7 +1,15 @@
+---
+layout: post
+title: "Linux memory usage by apps"
+date: 2019-04-17 00:00:00 UTC
+comments: true
+categories:
+---
+
 Memstat.sh is a shell script that calculates linux memory usage for each running application.
 
-<pre>
-#!/bin/bash 
+```
+#!/bin/bash
 
 #Source : http://www.linoxide.com/linux-shell-script/linux-memory-usage-program/
 #Parent : http://www.linoxide.com/guide/scripts-pdf.html
@@ -21,13 +29,13 @@ PID=$1
 #we need to check if 2 files exist
 if [ -f /proc/$PID/status ];
 then
-	if [ -f /proc/$PID/smaps ]; 
+	if [ -f /proc/$PID/smaps ];
 	then
 		#here we count memory usage, Pss, Private and Shared = Pss-Private
 		Pss=`cat /proc/$PID/smaps | grep -e "^Pss:" | awk '{ sum+=$2} END {print sum}' `
 		Private=`cat /proc/$PID/smaps | grep -e "^Private" | awk '{ sum+=$2} END {print sum}'`
 		#we need to be sure that we count Pss and Private memory, to avoid errors
-		if [ x"$Rss" != "x" -o x"$Private" != "x" ]; 
+		if [ x"$Rss" != "x" -o x"$Private" != "x" ];
 		then
 
 			let Shared=${Pss}-${Private}
@@ -61,7 +69,7 @@ do
 	let power=$power+1
 done
 
-#this part get b,kb,mb or gb according to number of divisions 
+#this part get b,kb,mb or gb according to number of divisions
 case $power in
 	0) reg=b;;
 	1) reg=kb;;
@@ -77,7 +85,6 @@ echo -n "${value} ${reg} "
 [[ -f /tmp/res2 ]] && rm -f /tmp/res2
 [[ -f /tmp/res3 ]] && rm -f /tmp/res3
 
-
 #if argument passed script will show statistic only for that pid, of not ï¿½ we list all processes in /proc/ #and get statistic for all of them, all result we store in file /tmp/res
 if [ $# -eq 0 ]
 then
@@ -90,11 +97,10 @@ else
 	get_process_mem $1>> /tmp/res
 fi
 
-
 #This will sort result by memory usage
 cat /tmp/res | sort -gr -k 5 > /tmp/res2
 
-#this part will get uniq names from process list, and we will add all lines with same process list 
+#this part will get uniq names from process list, and we will add all lines with same process list
 #we will count nomber of processes with same name, so if more that 1 process where will be
 # process(2) in output
 for Name in `cat /tmp/res2 | awk '{print $6}' | sort  | uniq`
@@ -103,7 +109,7 @@ count=`cat /tmp/res2 | awk -v src=$Name '{if ($6==src) {print $6}}'|wc -l| awk '
 if [ $count = "1" ];
 then
 	count=""
-else 
+else
 	count="(${count})"
 fi
 
@@ -115,20 +121,19 @@ Sum=`echo "${VmRssKB} ${VmSizeKB}" | awk '{print $1 + $2}'`
 echo -e "$VmSizeKB  + $VmRssKB = $Sum \t ${Name}${count}" >>/tmp/res3
 done
 
-
 #this make sort once more.
 cat /tmp/res3 | sort -gr -k 5 | uniq > /tmp/res
 
 #now we print result , first header
 echo -e "Private \t + \t Shared \t = \t RAM used \t Program"
 #after we read line by line of temp file
-while read line 
+while read line
 do
 	echo $line | while read  a b c d e f
 	do
 #we print all processes if Ram used if not 0
 		if [ $e != "0" ]; then
-#here we use function that make conversion 
+#here we use function that make conversion
 		echo -en "`convert $a`  \t $b \t `convert $c`  \t $d \t `convert $e`  \t $f"
 		echo ""
 		fi
@@ -144,4 +149,4 @@ echo "========================================================"
 [[ -f /tmp/res ]] && rm -f /tmp/res
 [[ -f /tmp/res2 ]] && rm -f /tmp/res2
 [[ -f /tmp/res3 ]] && rm -f /tmp/res3
-</pre>
+```
