@@ -13,9 +13,8 @@ I was mistaken. The key to convenient is that the User should not need to do any
 
 The diagram below should explain it better:
 
-|                                                                                                                |
-|:--------------------------------------------------------------------------------------------------------------:|
-| ![](http://4.bp.blogspot.com/-7_1CnzUOjyY/Utyg43yzIYI/AAAAAAAAA1A/c48GN68-ynQ/s1600/Copy+of+The+two+modes.png) |
-|                                          Convenient and Secured Mode                                           |
+![Convenient and Secured Mode](http://4.bp.blogspot.com/-7_1CnzUOjyY/Utyg43yzIYI/AAAAAAAAA1A/c48GN68-ynQ/s1600/Copy+of+The+two+modes.png)
+
+*Convenient and Secured Mode*
 
 Link for a better view : [Link](https://docs.google.com/drawings/d/1M_vccqF-fUs8wzW_sEHCyY5l_3I8zFaCVnUQIM9xyys/edit?usp=sharing)
