@@ -19,9 +19,8 @@ Dynamic Website : Dynamic website displays information that keep changing.
 
 ![](https://3.bp.blogspot.com/-zbalCPAL7rk/WG9e57Q4BDI/AAAAAAAABos/Jp5RnSK-c9Y9qbvzZFVKY0UqPx_wB1nJwCEw/s640/website-static-vs-dynamic3.png)
 
-|                                                                                                       |                                                                                                                   |
-|:------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------|
 | Static Website                                                                                        | Dynamic Website                                                                                                   |
+|:------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------|
 | Prebuilt content is same every time the page is loaded.                                               | Content is generated quickly and changes regularly.                                                               |
 | It uses the **HTML** code for developing a website.                                                   | It uses the server side languages such as **PHP,SERVLET, JSP, and ASP.NET** etc. for developing a website.        |
 | It sends exactly the same response for every request.                                                 | It may generate different HTML for each of the request.                                                           |
