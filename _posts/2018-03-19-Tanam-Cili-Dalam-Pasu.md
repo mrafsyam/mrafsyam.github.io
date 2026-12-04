@@ -1,3 +1,11 @@
+---
+layout: post
+title: "Tanam Cili Dalam Pasu"
+date: 2018-03-19 00:00:00 UTC
+comments: true
+categories:
+---
+
 ####  Cara Tanama Cili Dalam Pasu
 
 1. Sebaiknya jangan gunakan tanah di halaman rumah anda kerana kebiasaannya tanah tersebut tidak subur. Gunakan tanah campuran yang mengandungi dua bahagian tanah, satu bahagian kompos dan satu bahagian pasir. Isikan pasu dengan tanah campuran tersebut sehingga 5cm dari permukaan pasu.

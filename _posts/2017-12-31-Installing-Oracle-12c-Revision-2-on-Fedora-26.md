@@ -1,3 +1,11 @@
+---
+layout: post
+title: "Installing Oracle 12c Revision 2 on Fedora 26"
+date: 2017-12-31 00:00:00 UTC
+comments: true
+categories:
+---
+
 This writing is based on this [article](https://oracle-base.com/articles/12c/oracle-db-12cr2-installation-on-fedora-26) which I followed. However, the steps mentioned were somewhat not in order and some issues tackled were not described properly (at least to me). Please also note that these steps are very specific to Fedora 26. I don't guaranteed that it will work on other distro or other Fedora or Oracle version.
 
 1- First of all, download the installation files
@@ -23,7 +31,7 @@ sudo chmod -R 775 /u01
 ```
 
 4- Unzip the installation files from (1) to folder "/u01/software/database". This will be our installer folder.
-    
+
 ```
 unzip linuxx64_12201_database.zip database
 ```
@@ -36,14 +44,14 @@ unzip linuxx64_12201_database.zip database
 192.168.56.141  fedora26.localdomain  fedora26
 
 (b)
-127.0.0.1   localhost 
-127.0.0.1   localhost.localdomain 
+127.0.0.1   localhost
+127.0.0.1   localhost.localdomain
 127.0.0.1   fedora26.localdomain
 ```
 
 6- Set the kernel parameters. Add the following lines to the "/etc/sysctl.conf" file.
 
-``` 
+```
 fs.file-max = 6815744
 kernel.sem = 250 32000 100 128
 kernel.shmmni = 4096
@@ -57,14 +65,14 @@ net.core.wmem_max = 1048576
 net.ipv4.conf.all.rp_filter = 2
 net.ipv4.conf.default.rp_filter = 2
 fs.aio-max-nr = 1048576
-net.ipv4.ip_local_port_range = 9000 65500 
+net.ipv4.ip_local_port_range = 9000 65500
 ```
 
 Run this to apply the changes : `/sbin/sysctl -p`
 
 Add the following lines to a file called "/etc/security/limits.d/oracle-database-server-12cR2-preinstall.conf" file.
 
-``` 
+```
 oracle   soft   nofile    1024
 oracle   hard   nofile    65536
 oracle   soft   nproc    16384
@@ -72,17 +80,17 @@ oracle   hard   nproc    16384
 oracle   soft   stack    10240
 oracle   hard   stack    32768
 oracle   hard   memlock    134217728
-oracle   soft   memlock    134217728 
+oracle   soft   memlock    134217728
 ```
 
 7- Stop and disable firewall
 
-``` 
+```
 systemctl stop firewalld
-systemctl disable firewalld 
+systemctl disable firewalld
 ```
 
-8- Set SELinux to permissive by editing the "/etc/selinux/config" file, making sure the SELINUX flag is set as follows : 
+8- Set SELinux to permissive by editing the "/etc/selinux/config" file, making sure the SELINUX flag is set as follows :
 ```
 SELINUX=permissive
 ```
@@ -94,11 +102,11 @@ SELINUX=permissive
 11- Ensure all packages needed are installed. Just copy and paste these on terminal and install them.
 
 Package group
-    
-``` 
+
+```
 sudo dnf groupinstall "Development Tools" -y
 sudo dnf groupinstall "Administration Tools" -y
-sudo dnf groupinstall "System Tools" -y 
+sudo dnf groupinstall "System Tools" -y
 ```
 
 The required packages, including the 32-bit version of some of the packages. Many of the packages should be installed already.
@@ -139,7 +147,7 @@ sudo dnf install net-tools -y
 sudo dnf install smartmontools -y
 sudo dnf install sysstat -y
 sudo dnf install unixODBC -y
-sudo dnf install unixODBC-devel -y 
+sudo dnf install unixODBC-devel -y
 ```
 
 12- Edit the release file. Edit the "/etc/redhat-release" file replacing the current release information "Fedora release 26 (Twenty Six)" with the following.
@@ -148,9 +156,9 @@ sudo dnf install unixODBC-devel -y
 redhat release 7
 ```
 
-13- Edit the bashrc file of the oracle user : `vim ~/.bashrc`. Ensure the hostname is according to what you set in (5). 
+13- Edit the bashrc file of the oracle user : `vim ~/.bashrc`. Ensure the hostname is according to what you set in (5).
 
-``` 
+```
 export TMP=/tmp
 export TMPDIR=$TMP
 export ORACLE_HOSTNAME=fedora26.localdomain
@@ -161,43 +169,43 @@ export ORACLE_SID=cdb1
 export PATH=/usr/sbin:$PATH
 export PATH=$ORACLE_HOME/bin:$PATH
 export LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib
-export CLASSPATH=$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib 
+export CLASSPATH=$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib
 ```
 
 14- There is a bug that requires us to relink some of the libraries used by Oracle. This is probably the cause of error that prompts "TNS : Lost contact" that is typically faced during Oracle installation.
-	
-``` 
+
+```
 cd $ORACLE_HOME/lib/stubs
 mkdir BAK
 mv libc* BAK/
-$ORACLE_HOME/bin/relink all 
+$ORACLE_HOME/bin/relink all
 ```
 
 15- Run the installer in GUI mode. Ensure that you set the password for administator and jot it down.
-    
-``` 
+
+```
 cd /u01/software/database
-./runInstaller 
+./runInstaller
 ```
 
-If you're faced with the error mentioned in 14, what you probably have is Oracle software installed, but database was not created. Moving forward, do again step 14 and afterwards, follow the next step. If you don't face the error, skip the next step - you probably have database created successfully already. 
+If you're faced with the error mentioned in 14, what you probably have is Oracle software installed, but database was not created. Moving forward, do again step 14 and afterwards, follow the next step. If you don't face the error, skip the next step - you probably have database created successfully already.
 
 16- Create database. Run : `dbca`
 
 17- If you're faced with not enough space error, delete the installation zip files downloaded in (1).
 
-18- By now, the database should be succesfully installed. In short, there are 2 things that we need to check to ensure our Oracle database is running correctly, the first one is the Oracle database instance and the other one is the Oracle listener. 
+18- By now, the database should be succesfully installed. In short, there are 2 things that we need to check to ensure our Oracle database is running correctly, the first one is the Oracle database instance and the other one is the Oracle listener.
 
 19- To ensure the Oracle database instance is running, check it using Sqlplus.
 
-``` 
+```
 sqlplus / as sysdba
-startup 
+startup
 ```
 
 You should see something like this :
-	
-``` 
+
+```
 ORACLE instance started.
 
 Total System Global Area 2483027968 bytes
@@ -206,7 +214,7 @@ Variable Size		  687868256 bytes
 Database Buffers	 1778384896 bytes
 Redo Buffers		    7979008 bytes
 Database mounted.
-Database opened. 
+Database opened.
 ```
 
 20- To ensure that the listener is running, run :
@@ -215,22 +223,21 @@ Database opened.
 lsnrctl status
 ```
 
-or you can restart the listener 
+or you can restart the listener
 
-``` 
+```
 lsnrctl stop
 lsnrctl start
 ```
 
 You should see something like this :
-	
-``` 
+
+```
     LSNRCTL for Linux: Version 12.2.0.1.0 - Production on 31-DEC-2017 21:22:40
 
 	Copyright (c) 1991, 2016, Oracle.  All rights reserved.
 
 	Starting /u01/app/oracle/product/12.2.0.1/db_1/bin/tnslsnr: please wait...
-
 
 	LSNRCTL for Linux: Version 12.2.0.1.0 - Production on 31-DEC-2017 21:22:15
 
@@ -261,15 +268,15 @@ You should see something like this :
 	  Instance "orcl", status READY, has 1 handler(s) for this service...
 	Service "orclpdb" has 1 instance(s).
 	  Instance "orcl", status READY, has 1 handler(s) for this service...
-	The command completed successfully 
+	The command completed successfully
 ```
 
 21- I had some issues where the listener just couldn't reach out the running database instance. To rectify this, shutdown the instance and restart it back using sqlplus
 
-``` 
+```
 sqlplus / as sysdba
 SQL> shutdown
-SQL> startup 
+SQL> startup
 ```
 
 Afterwards, check if the listener is picking up the instance by `lsnrctl status`

@@ -11,7 +11,7 @@ I've always been irritated on how I needed to customize each blog post with html
 
 So here comes **Markdown**.
 
-I think Markdown is great. I'm quite used to writing in Texttile at the moment since my company use Redmine for the project management tool and our Redmine is powered by Texttile. I mean, it didn't take long for me to learn Markdown. FYI, [**here**](https://guides.github.com/features/mastering-markdown/) is a great simple notes on Markdown if you haven't bookmarked it yet. 
+I think Markdown is great. I'm quite used to writing in Texttile at the moment since my company use Redmine for the project management tool and our Redmine is powered by Texttile. I mean, it didn't take long for me to learn Markdown. FYI, [**here**](https://guides.github.com/features/mastering-markdown/) is a great simple notes on Markdown if you haven't bookmarked it yet.
 
 So, I have decided from now onward I'll be blogging through this Github page. I have created the repo a while ago and recently just learned how to create post. I didn't understand the idea of blogging on static websites in the beginning but now that I understood it, I think this is brilliant. The site is quite fast too.
 
