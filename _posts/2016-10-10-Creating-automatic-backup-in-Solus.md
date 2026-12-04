@@ -46,12 +46,10 @@ Unit=backup-workspace.service
 
 [Install]
 WantedBy=multi-user.target
+```
 
 I created an alias/shortcut key to do the backup manually too by editing my ~/.bashrc file.
 
+```
 alias backup="tar -cvpzf /home/raf/Desktop/Workspace-backup.tar.gz /home/raf/Workspace"
-```
-
-```
-
 ```
