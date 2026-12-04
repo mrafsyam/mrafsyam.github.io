@@ -25,17 +25,21 @@ This does the same syntax checking as crontab -e.
 
 To list all cron jobs from all users in your system:
 
-`for user in $(cut -f1 -d: /etc/passwd)`
-`do`
-` echo $user`
-` crontab -u $user -l`
-`done`
+```
+for user in $(cut -f1 -d: /etc/passwd)
+do
+ echo $user
+ crontab -u $user -l
+done
+```
 
 or
 
-`for user in $(cut -f1 -d: /etc/passwd)`
-`do`
-` echo $user`
-` crontab -l ``$user`
+```
+for user in $(cut -f1 -d: /etc/passwd)
+do
+ echo $user
+ crontab -l ``$user
 
-`done`
+done
+```
