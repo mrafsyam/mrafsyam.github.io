@@ -97,9 +97,11 @@ To read values of form’s fields, the HttpServletRequest interface provides the
 
 Usage :
 
-`String username = request.getParameter("username");`
+```
+String username = request.getParameter("username");
 
-`String password = request.getParameter("password");`
+String password = request.getParameter("password");
+```
 
 To send response back to the client, we need to obtain a writer from the response object by calling the method `getWriter()` of the HttpServletResponse interface:
 
@@ -109,9 +111,11 @@ Then use the `print() `or` println()` method to deliver the response (in form of
 
 For example :
 
-`String htmlRespone = "{create-html-out-here}";`
+```
+String htmlRespone = "{create-html-out-here}";
 
-`writer.println(htmlRespone);`
+writer.println(htmlRespone);
+```
 
 **6. Include index.html**
 

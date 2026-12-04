@@ -31,17 +31,21 @@ check-tomcat
 `#author ` : Raf
 `#note ` : Requires \$CATALINA_BASE/bin/catalina.pid to be created and \$CATALINA_PID to be set.
 
-`clear `
+```
+clear
 
-`if [ -f "$CATALINA_PID" ]; then`
+if [ -f "$CATALINA_PID" ]; then
+```
 ` `read kpid \< "\$CATALINA_PID"
 
-` if ps --pid $kpid 2>&1 1>/dev/null; then`
-` echo "Tomcat is already running at ${kpid}"`
-` else`
-` echo "$CATALINA_PID found, but Tomcat is not running"`
-` fi`
-`fi`
+```
+ if ps --pid $kpid 2>&1 1>/dev/null; then
+ echo "Tomcat is already running at ${kpid}"
+ else
+ echo "$CATALINA_PID found, but Tomcat is not running"
+ fi
+fi
+```
 
 restart-tomcat
 ==============
@@ -51,14 +55,16 @@ restart-tomcat
 `#author ` : Raf
 `#note ` : Requires \$CATALINA_BASE/bin/catalina.pid to be created and \$CATALINA_PID to be set.
 
-`echo "Clear Tomcat log...."`
-`rm -fv /opt/apache-tomcat-8.0.39/logs/catalina.out `
-`touch /opt/apache-tomcat-8.0.39/logs/catalina.out`
+```
+echo "Clear Tomcat log...."
+rm -fv /opt/apache-tomcat-8.0.39/logs/catalina.out
+touch /opt/apache-tomcat-8.0.39/logs/catalina.out
 
-`echo "Clear Tomcat work folder...."`
-`rm -rfv /opt/apache-tomcat-8.0.39/work/Catalina/`
+echo "Clear Tomcat work folder...."
+rm -rfv /opt/apache-tomcat-8.0.39/work/Catalina/
 
-`if [ -f "$CATALINA_PID" ]; then`
+if [ -f "$CATALINA_PID" ]; then
+```
 ` `read kpid \< "\$CATALINA_PID"
 
 ` `if ps --pid \$kpid 2\>&1 1

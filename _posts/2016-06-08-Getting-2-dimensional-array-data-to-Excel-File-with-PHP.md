@@ -1,10 +1,38 @@
----           
+---
 layout: post
 title: Getting 2-dimensional array data to Excel File with PHP
 date: 2016-06-08 03:09:38 UTC
 updated: 2016-06-08 03:09:38 UTC
 comments: false
-categories: 
+categories:
 ---
 
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"></span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;header('Content-type: application/ms-excel');</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;header('Content-Disposition: attachment;&nbsp;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;filename=REPORT_ORDER.csv');</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$fp = fopen("php://output", "w");</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$test = array ();</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$test[0]['collumn1'] = '00';&nbsp;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$test[0]['collumn2'] = '10';&nbsp;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$test[0]['collumn3'] = '01';&nbsp;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$test[1]['collumn1'] = '11';&nbsp;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$test[1]['collumn2'] = '20';&nbsp;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;$test[1]['collumn3'] = '21';&nbsp;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp; //insert collumn names</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;fputcsv($fp, array_keys($test[0]));</span><br /><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;//insert data rows</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;for($x=0; $x</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp; &nbsp; &nbsp;fputcsv($fp, $test[$x]);</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;}</span><br /><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;fclose($fp);</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;exit;</span><br /><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">?&gt;</span>
+```
+ header('Content-type: application/ms-excel');
+ header('Content-Disposition: attachment;
+
+ filename=REPORT_ORDER.csv');
+
+ $fp = fopen("php://output", "w");
+
+ $test = array ();
+ $test[0]['collumn1'] = '00';
+ $test[0]['collumn2'] = '10';
+ $test[0]['collumn3'] = '01';
+ $test[1]['collumn1'] = '11';
+ $test[1]['collumn2'] = '20';
+ $test[1]['collumn3'] = '21';
+
+ //insert collumn names
+ fputcsv($fp, array_keys($test[0]));
+
+ //insert data rows
+ for($x=0; $x
+ fputcsv($fp, $test[$x]);
+ }
+
+ fclose($fp);
+ exit;
+
+?>
+```

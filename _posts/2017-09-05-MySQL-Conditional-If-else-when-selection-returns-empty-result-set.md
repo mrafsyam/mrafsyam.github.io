@@ -14,10 +14,10 @@ I need to run a select statement and if that select statement return nothing, I 
 `IF EXISTS (select something from TABLE_A) THEN `` select something from ``TABLE_A``; `
 
 ```
+IF EXISTS (select something from TABLE_A) THEN
+    select something from TABLE_A;
 ELSE
-
     select something from TABLE_B;
-
 END IF;
 ```
 
