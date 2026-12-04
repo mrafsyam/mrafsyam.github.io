@@ -13,10 +13,12 @@ categories:
 
 2. Create a script of below content with name **meld-diff.sh**
 
-`#!/bin/bash`
-`meld "$6" "$7" `
+```
+#!/bin/bash
+meld "$6" "$7"
 
-`exit 0`
+exit 0
+```
 
 3. Copy the location, lets say its **/home/you/meld-diff.sh**
 
